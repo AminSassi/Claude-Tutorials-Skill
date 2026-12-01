@@ -1,0 +1,104 @@
+---
+name: claude-tutorials
+description: Build a full 8-10 minute "Creamy Gold" motion-graphics YouTube tutorial part by part - word-locked HTML/GSAP motion graphics (HyperFrames, ytb-edit-kit) blended with cleaned, privacy-blurred, framed screen recordings - rendered frame-exact and placed gaplessly on Video 1 of an open Premiere Pro project via the Premiere MCP, with green-screen overlays keyed on Video 3. Use when the creator says "build Part N", "edit this part onto the timeline", or starts a new tutorial in this concept.
+---
+
+# Claude Tutorials Skill - motion-graphics tutorial pipeline
+
+Proven end-to-end on an 8:26 Proton tutorial (4 parts, 89 word-locked shots, 23 Video-1 clips, 0 gaps, 2 keyed overlays).
+Read this file, then `docs/02_design_system.md`, `docs/03_kinds_reference.md`, `docs/05_lessons_learned.md`.
+
+## What the creator gives you (per part)
+- The open Premiere project + active sequence (1920x1080, **25 fps** in the reference project - always read it, never assume).
+- The part's voiceover MP3, already on `Audio 1` from `T0` to `T1`.
+- Optional raw OBS screen recordings for the part.
+- Official brand assets (logos, UI stills, offer cards) + a fact sheet (never invent features, numbers or prices).
+- A beat plan in prose (which visual on which line).
+
+## Toolchain (Windows)
+- Python 3.12, `faster-whisper` (kit's `tools/transcribe.py`, model small.en), Pillow, numpy.
+- Node 22 + `npx hyperframes@0.8.226` (HTML -> MP4, frame-accurate).
+- FFmpeg **with ffprobe** (HyperFrames silently fails without ffprobe). If not on PATH, download the Gyan essentials zip,
+  extract `ffmpeg.exe` + `ffprobe.exe`, and prepend that `bin` to PATH only for render commands.
+- ytb-edit-kit (github.com/Mohcen56/ytb-edit-kit) + the `END_AT` patch in `patches/build_py_END_AT.md`.
+- Premiere Pro MCP (`execute_extendscript`, `import_media`, `save_project`) - placement is done with ExtendScript in ticks.
+- This repo's `kinds/` (custom motion kinds) and `tools/`.
+
+## The 10-step loop for ONE part
+
+### 1. Read the timeline, transcribe, verify timing
+- Run `tools/premiere/01_inspect_timeline.jsx` -> fps, Video 1 end frame, Audio 1 clip span.
+  Part frames: `F0 = round(T0*25)`, `F1 = round(T1*25)`; Video 1 must currently end at `F0`.
+- `python tools/edit_kit/new_video.py videos/<slug>_partN`, copy the MP3 to `audio/voice.mp3`, run `transcribe.py`
+  (background). **Never run tighten.py** - Audio 1 is already on the timeline and must not be re-timed.
+- Decode the MP3 with ffmpeg: Premiere often reports it ~1.3 s longer (silent end padding). Run
+  `tools/check_premiere_audio.py voice.mp3` -> every lag must be 0.000. Then timeline time = `T0 + transcript time`.
+
+### 2. Audit every raw recording (if any)
+- `tools/audit_recording.py REC.mp4 out/` (1 frame / 1.5-2 s), then fine passes (`--step 1`, then `--step 0.2`) on each
+  action window, then full-res frames of every candidate moment.
+- Log: OBS start/stop, the creator's **script/teleprompter window** (appears many times), taskbar, bookmarks bar,
+  pop-ups/toasts/upsell modals/"Discard changes?" dialogs, loading spinners, failed attempts (error toasts), dead pauses,
+  and every piece of **personal data** (account e-mail, Gmail address, username-named folders, alias addresses,
+  "forwards to", share URLs, owner lines, real IP/country/ISP on a disconnected VPN).
+
+### 3. Cut clean segments (`tools/prep_recs_template.py` -> `prep_recs.py`)
+- Crop to the app viewport (below tabs/bookmarks, above taskbar) or the app window; 25 fps; no audio.
+- Blur personal data with timed patches in crop coordinates; **verify each blur at full resolution** (blurs often
+  half-cover a line - widen and re-check).
+- Segments are 1.5-4 s each, starting after any transition settles (check the sub-second sheet for layout jumps).
+- Hold last frame (`out_dur > raw_dur`) to fill a slot; speed up (`out_dur < raw_dur`) to fit e.g. a streamed AI answer.
+- If a page scrolls continuously where you need highlights, use a **still** frame (highlights must sit on their rows).
+- Plus/paid-only features the creator's free account cannot show -> official UI stills or a motion graphic.
+
+### 4. Write the shot plan `shots.py`
+- Copy the structure from `examples/proton/partN/shots.py`. Set `VOICE="voice.mp3"`, `END_AT=(F1-F0)/25`,
+  `ROAD`, `ROADSUB`, `SECTIONS` (one HyperFrames composition per ~10-30 s chapter), and import the kinds.
+- One shot per visual beat, **2.5-4.5 s** each (a progressive reveal may run longer if something new lands every ~2 s).
+- `at=` is the first words of the beat **exactly as transcribed** (e.g. `"500GB"`, `"ProtonMail"`, `"$0"`); every
+  in-shot reveal also lands on its spoken cue word.
+- Section opens with the **roadmap callback** (`kind="road", act=n, checks=True`); never two identical kinds in a row
+  except a screen-recording sequence (`cont=True` keeps the window still across clips).
+- Visuals are literal: show the exact thing the line says; on-screen text = the creator's words or the fact sheet.
+
+### 5. Build
+`python tools/edit_kit/build.py videos/<slug>_partN` -> read the shot table: each shot's start/length; fix any shot
+that holds an empty or stale screen.
+
+### 6. Preview gate (NEVER encode to find errors)
+`python tools/qa_preview.py videos/<slug>_partN` -> 3 frames per shot. Read every sheet. Check: text overflow, overlaps
+(icons on titles, tags touching labels), cards running off-screen, empty canvas while the voice talks, highlight boxes on
+the right target and not lingering after the UI changes, zoom landing on the real content, blur coverage, text at
+y <= 920, nothing under future overlays (Subscribe button bottom-right: x 1268-1908, y 836-1068). Fix -> rebuild ->
+re-snapshot only changed times (`--times`).
+
+### 7. Render once
+```
+cd videos/<slug>_partN/project
+PATH=<ffmpeg-bin>:$PATH npx --yes hyperframes@0.8.226 render . -o ../renders/<slug>_partN_v01.mp4 --fps 25 -q delivery --video-frame-format png --quiet
+```
+
+### 8. QA the encoded file
+`python tools/qa_render.py videos/<slug>_partN renders/...mp4 <F1-F0>` -> exact frame count + a sheet of every shot
+boundary and two frames inside every screen clip (recordings must be playing, not frozen/black).
+
+### 9. Cut scenes + place in Premiere
+- `python tools/cut_scenes.py render.mp4 Rendered_Scenes/PartN  PN_S1_Name=0 PN_S2_Name=<t> ... END=<(F1-F0)/25>`
+  (scenes = the brief's sections; counts must add up exactly).
+- `tools/premiere/02_import_and_place.jsx` (bin `Part N`, `PART_START=F0`, `REL`=scene start frames) -> must report
+  `gaps: []`, Video 1 end == `F1`, Audio 2+ empty. Clips are video-only, so no raw audio ever reaches the timeline.
+
+### 10. Verify in Premiere + save
+- `tools/premiere/04_export_verify_frames.jsx` (~20-25 frames over the part), tile and read them.
+- Final polish: `tools/premiere/03_overlay_ultra_key.jsx` for green-screen overlays on Video 3 (Motion untouched,
+  Ultra Key #00AF3D, Transparency 75, Pedestal 45); count leftover key-green pixels in an exported frame (design
+  greens like #16A34A check badges are expected; the overlay corner must be clean).
+- `save_project`. Report what changed, every check with numbers, and anything that is not live footage.
+
+## Non-negotiables (learned the hard way)
+1. Audit before you build, preview before you render, QA the encode before you place.
+2. Frame-exact everywhere: place by ticks, cut by frame numbers, `END_AT` per part.
+3. Never show personal data, OBS, taskbars, bookmarks, the script window, or upsell/permission pop-ups.
+4. Never touch Audio 1; never place raw recording audio.
+5. Never invent facts; state on screen only what the voice or the official sheet says (flag mismatches, e.g. 120+ vs 122+).
+6. One render per part; never overwrite (`_v01`, `_v02`).

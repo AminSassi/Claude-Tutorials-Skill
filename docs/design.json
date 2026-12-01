@@ -1,0 +1,14 @@
+{
+  "background": "#F5F4EE",
+  "text": "#1F1E1D",
+  "accent": "#F2C200",
+  "accent_2": null,
+  "font_title": "Montserrat Black",
+  "font_body": "Montserrat Bold",
+  "font_mono": "JetBrains Mono",
+  "caption_size": 56,
+  "caption_position": "bottom",
+  "sfx": ["click", "whoosh", "pop", "ding", "typing"],
+  "music": false,
+  "max_hold": 4.5
+}

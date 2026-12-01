@@ -1,0 +1,36 @@
+# Claude Tutorials Skill
+
+A reusable skill for making **8-10 minute "Creamy Gold" motion-graphics YouTube tutorials** with Claude Code:
+word-locked HTML/GSAP motion graphics (HyperFrames + ytb-edit-kit) blended with cleaned, privacy-blurred, framed screen
+recordings, rendered frame-exact and placed gaplessly on Video 1 of a live Premiere Pro project through the Premiere MCP.
+
+Built and proven on a full 8:26 Proton tutorial (4 parts, 89 shots, 23 scene clips, 0 gaps, keyed Subscribe overlays).
+
+## Start here
+1. **`SKILL.md`** - the 10-step loop for building one part (the agent follows this).
+2. `docs/01_new_tutorial_prompt.md` - copy-paste prompts per part and for the final polish.
+3. `docs/02_design_system.md` - colours, fonts, building blocks, layout rules.
+4. `docs/03_kinds_reference.md` - every custom motion kind and its options.
+5. `docs/05_lessons_learned.md` - the gotchas that cost time (read before starting).
+6. `docs/04_case_study_proton.md` + `examples/proton/` - the real shot plans of the reference video.
+
+## Layout
+```
+SKILL.md                     pipeline (Claude Code skill)
+kinds/                       custom motion kinds (proton_kinds -> p2 -> p3 -> p4)
+tools/                       audit_recording, check_premiere_audio, prep_recs_template, qa_preview, qa_render, cut_scenes
+tools/premiere/              ExtendScript for the Premiere MCP: inspect, import+place by ticks, overlay+Ultra Key, export frames
+patches/                     one-line ytb-edit-kit patch (END_AT) + kit gotchas
+examples/proton/partN/       shots.py + prep_recs.py of the reference video
+docs/                        design system, kinds reference, prompts, case study, lessons
+```
+
+## Requirements
+Windows, Premiere Pro + Premiere MCP, Python 3.12 (faster-whisper, numpy, Pillow), Node 22, FFmpeg **with ffprobe**,
+[ytb-edit-kit](https://github.com/Mohcen56/ytb-edit-kit) (MIT) with the `END_AT` patch, HyperFrames 0.8.226 via npx.
+
+## Install as a Claude Code skill
+Copy (or clone) this repo to `~/.claude/skills/claude-tutorials/` - Claude Code picks up `SKILL.md` automatically.
+Put the `kinds/*.py` next to each video's `shots.py`, or keep the `sys.path` lines used in `examples/`.
+
+Media (voiceovers, recordings, renders, logos) is intentionally not in the repo - see `.gitignore`.

@@ -1,0 +1,18 @@
+# media and generated output stay local
+*.mp4
+*.mov
+*.mp3
+*.wav
+*.png
+*.jpg
+*.jpeg
+*.cfa
+renders/
+qa*/
+rec_audit/
+storyboard/
+project/
+assets/
+audio/
+__pycache__/
+.secrets/
