@@ -1,6 +1,6 @@
 # Claude Tutorials Skill
 
-A reusable skill for making **8-10 minute "Creamy Gold" motion-graphics YouTube tutorials** with Claude Code:
+A reusable skill for making **short (~2 min) and long (7-8 min) "Creamy Gold" motion-graphics YouTube tutorials** with Claude Code:
 word-locked HTML/GSAP motion graphics (HyperFrames + ytb-edit-kit) blended with cleaned, privacy-blurred, framed screen
 recordings, rendered frame-exact and placed gaplessly on Video 1 of a live Premiere Pro project through the Premiere MCP.
 
@@ -8,11 +8,12 @@ Built and proven on a full 8:26 Proton tutorial (4 parts, 89 shots, 23 scene cli
 
 ## Start here
 1. **`SKILL.md`** - the 10-step loop for building one part (the agent follows this).
-2. `docs/01_new_tutorial_prompt.md` - copy-paste prompts per part and for the final polish.
-3. `docs/02_design_system.md` - colours, fonts, building blocks, layout rules.
-4. `docs/03_kinds_reference.md` - every custom motion kind and its options.
-5. `docs/05_lessons_learned.md` - the gotchas that cost time (read before starting).
-6. `docs/04_case_study_proton.md` + `examples/proton/` - the real shot plans of the reference video.
+2. `docs/06_formats_short_long.md` - SHORT vs LONG: words, parts, roadmap, shots, overlays.
+3. `docs/01_new_tutorial_prompt.md` - copy-paste prompts per part and for the final polish.
+4. `docs/02_design_system.md` - colours, fonts, building blocks, layout rules.
+5. `docs/03_kinds_reference.md` - every custom motion kind and its options.
+6. `docs/05_lessons_learned.md` - the gotchas that cost time (read before starting).
+7. `docs/04_case_study_proton.md` + `examples/proton/` - the real shot plans of the reference video.
 
 ## Layout
 ```

@@ -1,8 +1,11 @@
 # Prompt templates
 
 ## Start a new tutorial (pre-production)
-Use the ytb-edit-kit master prompt for the script (8-9 min, 1,350-1,550 words, 6-step roadmap, 4 ElevenLabs blocks)
-and the 4-6 short screen recordings checklist. Record each part's VO as one MP3 and drop it on Audio 1 back-to-back.
+Pick the format first (`docs/06_formats_short_long.md`), then use the ytb-edit-kit master prompt for the script:
+- SHORT ~2 min: 300-360 words, 3 steps, 1 ElevenLabs block (1 part).
+- LONG 7-8 min: 1,150-1,350 words, 5-6 step roadmap, 4 ElevenLabs blocks (4 parts).
+
+Use the ytb-edit-kit 4-6 short screen recordings checklist (SHORT: 2-3 clips). Record each part's VO as one MP3 and drop it on Audio 1 back-to-back.
 
 ## Build one part (paste per part)
 ```

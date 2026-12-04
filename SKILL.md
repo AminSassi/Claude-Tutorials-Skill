@@ -1,12 +1,19 @@
 ---
 name: claude-tutorials
-description: Build a full 8-10 minute "Creamy Gold" motion-graphics YouTube tutorial part by part - word-locked HTML/GSAP motion graphics (HyperFrames, ytb-edit-kit) blended with cleaned, privacy-blurred, framed screen recordings - rendered frame-exact and placed gaplessly on Video 1 of an open Premiere Pro project via the Premiere MCP, with green-screen overlays keyed on Video 3. Use when the creator says "build Part N", "edit this part onto the timeline", or starts a new tutorial in this concept.
+description: Build a SHORT (~2 min) or LONG (7-8 min) "Creamy Gold" motion-graphics YouTube tutorial part by part - word-locked HTML/GSAP motion graphics (HyperFrames, ytb-edit-kit) blended with cleaned, privacy-blurred, framed screen recordings - rendered frame-exact and placed gaplessly on Video 1 of an open Premiere Pro project via the Premiere MCP, with green-screen overlays keyed on Video 3. Use when the creator says "build Part N", "edit this part onto the timeline", or starts a new tutorial in this concept.
 ---
 
 # Claude Tutorials Skill - motion-graphics tutorial pipeline
 
 Proven end-to-end on an 8:26 Proton tutorial (4 parts, 89 word-locked shots, 23 Video-1 clips, 0 gaps, 2 keyed overlays).
-Read this file, then `docs/02_design_system.md`, `docs/03_kinds_reference.md`, `docs/05_lessons_learned.md`.
+Read this file, then `docs/06_formats_short_long.md`, `docs/02_design_system.md`, `docs/03_kinds_reference.md`, `docs/05_lessons_learned.md`.
+
+## Step 0 - pick the format (SHORT or LONG)
+The client orders two lengths. Ask (or read from the brief) which one, then follow `docs/06_formats_short_long.md`:
+- **SHORT ~2:00** - 300-360 words, 1 part, 3 steps (or no roadmap), ~30-40 shots, 1 Subscribe overlay at the outro.
+- **LONG 7:00-8:00** - 1,150-1,350 words, 4 parts, 5-6 step roadmap, ~75-90 shots, 2 Subscribe overlays,
+  every step shown from zero (download page -> install -> first launch -> proof).
+The 10-step loop below is the same for both; only the counts change.
 
 ## What the creator gives you (per part)
 - The open Premiere project + active sequence (1920x1080, **25 fps** in the reference project - always read it, never assume).
