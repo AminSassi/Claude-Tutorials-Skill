@@ -1,10 +1,11 @@
-// Green-screen overlay (e.g. animated Subscribe button) on Video 3 at exact frames + Ultra Key, Motion untouched.
+// Channel Subscribe card (green screen, full-frame, centred) on Video 3 at exact frames + Ultra Key, Motion untouched.
+// LONG: twice (mid-video calm beat + outro "hit subscribe"); SHORT: once. 8.4 s = 210 frames at 25 fps.
 // Step A (QE DOM adds the effect), step B (standard DOM sets the values). Run as one script.
-var SRC = "C:\\Users\\PC\\Downloads\\Work\\Ahmed Abida\\Assets\\JustTheFix_Subscribe_Glass\\JustTheFix_Subscribe_BottomRight_Animated.mp4";
+var SRC = "D:\\Work\\EDITS\\Ahmed Abida\\Assets\\JustTheFix_Subscribe_Glass\\JustTheFix_Subscribe_Glass_GreenScreen.mp4";
 var BIN = "Subscribe Overlay";
-var STARTS = [6138, 12448];          // timeline frames; outro: start so start + clip frames == video end frame
+var STARTS = [4930, 10312];          // timeline frames (Local AI tutorial); clip must end before the video end
 var TRACK = 2;                       // Video 3
-var KEY = [255, 0, 175, 61];         // alpha, r, g, b  (#00AF3D)
+var KEY = [255, 0, 177, 62];         // alpha, r, g, b  (#00B13E, sampled from the file)
 var TRANSPARENCY = 75, PEDESTAL = 45;
 
 var seq = app.project.activeSequence, r = app.project.rootItem, TPF = Number(seq.timebase);

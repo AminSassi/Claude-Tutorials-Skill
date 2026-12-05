@@ -42,3 +42,21 @@
 - ffmpeg `boxblur` radius must be < half the patch size: use expressions `min(24,min(w,h)/2-1)`.
 - Inside a bash heredoc to Python, `\,` escaping for ffmpeg `select` expressions is fragile; build the string as
   `"eq(n\\,%d)"` in a real script (see tools/qa_render.py).
+
+## Local AI tutorial (Ollama + Open WebUI + Whisper, 7:03, Dec 2026)
+- **Branding is a rule, not polish**: logo top-right on Video 2 for the full video and the green-screen Subscribe card
+  centred on Video 3 go on before anything else (SKILL.md Step 0.5). Never swap in another subscribe animation.
+- **Kit CSS name clashes**: the edit kit already styles `.bar` (window title bar) and several kinds use `.ok`; custom
+  kinds must use unique class names (`.pbar`, `.okb`) or elements vanish / show stray badges.
+- **Built-in kinds win**: a custom kind named like a built-in (`chat`, `term`, `words`, `card`...) is never called;
+  name it uniquely (`owchat`).
+- **Backslashes**: writing `shots.py` through a bash heredoc turned `C:\tmp` into `C:<TAB>mp`. Write Python files with the
+  Write tool or Python itself and grep the generated HTML for tab characters.
+- **Hidden privacy traps in recordings**: browser autofill (full name + e-mail) appearing a few frames after a form
+  field is focused; a model dropdown listing paid cloud models; the bookmarks row reappearing after a permission popup
+  closes; Windows search listing the creator's own script names. Check every 10th frame of each cut clip, not just
+  the start.
+- **Speed-ups hide the payoff**: squeezing 6 s into 1.5 s put the AI answer after the shot ended. Cut the raw window
+  around the moment the voice names ("and it answers"), then fit.
+- **Highlight timing on real footage**: a mark must sit on the button while it still exists; re-time the clip so the
+  click happens after the voice cue, and give the mark a `hold`.

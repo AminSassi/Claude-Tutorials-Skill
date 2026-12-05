@@ -5,6 +5,7 @@ word-locked HTML/GSAP motion graphics (HyperFrames + ytb-edit-kit) blended with 
 recordings, rendered frame-exact and placed gaplessly on Video 1 of a live Premiere Pro project through the Premiere MCP.
 
 Built and proven on a full 8:26 Proton tutorial (4 parts, 89 shots, 23 scene clips, 0 gaps, keyed Subscribe overlays).
+Second proof: a 7:03 Local AI tutorial (Ollama + Open WebUI + Whisper, 4 parts, 17 scene clips, 0 gaps, logo + 2 centred Subscribe cards).
 
 ## Start here
 1. **`SKILL.md`** - the 10-step loop for building one part (the agent follows this).
@@ -23,6 +24,7 @@ tools/                       audit_recording, check_premiere_audio, prep_recs_te
 tools/premiere/              ExtendScript for the Premiere MCP: inspect, import+place by ticks, overlay+Ultra Key, export frames
 patches/                     one-line ytb-edit-kit patch (END_AT) + kit gotchas
 examples/proton/partN/       shots.py + prep_recs.py of the reference video
+examples/localai/            shots.py per part + prep scripts of the Local AI tutorial (kinds/ai_kinds.py, ai2_kinds.py)
 docs/                        design system, kinds reference, prompts, case study, lessons
 ```
 

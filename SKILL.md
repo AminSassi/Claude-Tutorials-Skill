@@ -15,6 +15,21 @@ The client orders two lengths. Ask (or read from the brief) which one, then foll
   every step shown from zero (download page -> install -> first launch -> proof).
 The 10-step loop below is the same for both; only the counts change.
 
+## Step 0.5 - channel branding FIRST (big rule, before any part is placed)
+Every video of the channel carries the same two branding layers. Put them on the timeline before Part 1, and check
+them again in the final report.
+1. **Logo, top-right, the whole video** - `JustTheFix_logo_circle.png` on **Video 2**, from frame 0 to the last frame of
+   the voiceover (extend it if the video grows). Motion **Scale 15**, **Position (0.963, 0.0685)** normalised
+   (= 1849, 74 px on 1920x1080), **Opacity 62 %**. Script: `tools/premiere/05_logo_top_right.jsx`.
+   Read the creator's own logo clip first and copy its values exactly if they differ.
+2. **Subscribe card, twice, in the middle of the screen** - `JustTheFix_Subscribe_Glass_GreenScreen.mp4` (1920x1080,
+   30 fps, 8.4 s, green #00B13E, no audio) on **Video 3**, Motion untouched (centred, Scale 100), Ultra Key
+   Key Color #00B13E, Transparency 75, Pedestal 45. LONG: once at ~45-55 % on a calm card beat, once on the
+   "hit subscribe" line of the outro. SHORT: once, on the outro line. Script: `tools/premiere/03_overlay_ultra_key.jsx`.
+   Never substitute another subscribe animation (e.g. a bottom-right or another channel's button).
+Both assets live in `...\Assets\JustTheFix_Subscribe_Glass\`. Verify: export frames while the card plays,
+0 leftover key-green pixels, logo visible top-right in every frame.
+
 ## What the creator gives you (per part)
 - The open Premiere project + active sequence (1920x1080, **25 fps** in the reference project - always read it, never assume).
 - The part's voiceover MP3, already on `Audio 1` from `T0` to `T1`.
@@ -76,7 +91,8 @@ that holds an empty or stale screen.
 `python tools/qa_preview.py videos/<slug>_partN` -> 3 frames per shot. Read every sheet. Check: text overflow, overlaps
 (icons on titles, tags touching labels), cards running off-screen, empty canvas while the voice talks, highlight boxes on
 the right target and not lingering after the UI changes, zoom landing on the real content, blur coverage, text at
-y <= 920, nothing under future overlays (Subscribe button bottom-right: x 1268-1908, y 836-1068). Fix -> rebuild ->
+y <= 920, nothing under the logo (top-right, x 1780-1920, y 0-150); the Subscribe card plays centred for 8.4 s, so place it on
+a calm card beat, not on a click the viewer must see. Fix -> rebuild ->
 re-snapshot only changed times (`--times`).
 
 ### 7. Render once
@@ -97,9 +113,9 @@ boundary and two frames inside every screen clip (recordings must be playing, no
 
 ### 10. Verify in Premiere + save
 - `tools/premiere/04_export_verify_frames.jsx` (~20-25 frames over the part), tile and read them.
-- Final polish: `tools/premiere/03_overlay_ultra_key.jsx` for green-screen overlays on Video 3 (Motion untouched,
-  Ultra Key #00AF3D, Transparency 75, Pedestal 45); count leftover key-green pixels in an exported frame (design
-  greens like #16A34A check badges are expected; the overlay corner must be clean).
+- Final polish (Step 0.5 rules): logo on Video 2 for the full length, `JustTheFix_Subscribe_Glass_GreenScreen.mp4`
+  twice on Video 3, centred, Ultra Key #00B13E, Transparency 75, Pedestal 45; count leftover key-green pixels in
+  exported frames (design greens like #16A34A check badges are expected; the key itself must leave 0).
 - `save_project`. Report what changed, every check with numbers, and anything that is not live footage.
 
 ## Non-negotiables (learned the hard way)
@@ -109,3 +125,5 @@ boundary and two frames inside every screen clip (recordings must be playing, no
 4. Never touch Audio 1; never place raw recording audio.
 5. Never invent facts; state on screen only what the voice or the official sheet says (flag mismatches, e.g. 120+ vs 122+).
 6. One render per part; never overwrite (`_v01`, `_v02`).
+7. Branding before everything: logo top-right on Video 2 for the whole video + the green-screen Subscribe card
+   centred on Video 3 (twice in LONG). Remove the overlay's audio if any reaches Audio 2+.

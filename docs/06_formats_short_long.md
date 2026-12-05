@@ -15,7 +15,8 @@ Creamy Gold design system and every non-negotiable are identical for both.
 | Word-locked shots | ~30-40 (2.5-3.5 s each, faster pace) | ~75-90 (2.5-4.5 s each) |
 | Screen recordings | 2-3 short clips, only the decisive clicks | 4-6 recordings, full walkthrough of every step |
 | Recap | one line + CTA card | roadmap recap (`mode="recap"`) + CTA |
-| Subscribe overlay (Video 3) | **once**, on the outro line | **twice**: mid-video (~45-55 %) and on the outro line |
+| Subscribe card (Video 3, green screen, centred, 8.4 s) | **once**, on the outro line | **twice**: mid-video (~45-55 %) and on the outro "hit subscribe" line |
+| Channel logo (Video 2, top-right, Scale 15, Opacity 62 %) | whole video | whole video |
 | Partner / link banner | in the last 15 s | after the roadmap intro, again in the outro |
 
 ## Rules that change with the length
