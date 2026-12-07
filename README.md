@@ -9,12 +9,13 @@ Second proof: a 7:03 Local AI tutorial (Ollama + Open WebUI + Whisper, 4 parts, 
 
 ## Start here
 1. **`SKILL.md`** - the 10-step loop for building one part (the agent follows this).
-2. `docs/06_formats_short_long.md` - SHORT vs LONG: words, parts, roadmap, shots, overlays.
-3. `docs/01_new_tutorial_prompt.md` - copy-paste prompts per part and for the final polish.
-4. `docs/02_design_system.md` - colours, fonts, building blocks, layout rules.
-5. `docs/03_kinds_reference.md` - every custom motion kind and its options.
-6. `docs/05_lessons_learned.md` - the gotchas that cost time (read before starting).
-7. `docs/04_case_study_proton.md` + `examples/proton/` - the real shot plans of the reference video.
+2. **`docs/07_creativity_rule.md` - CRITICAL: same clean style, but new opener, roadmap, shots and zooms every video.**
+3. `docs/06_formats_short_long.md` - SHORT vs LONG: words, parts, roadmap, shots, overlays.
+4. `docs/01_new_tutorial_prompt.md` - copy-paste prompts per part and for the final polish.
+5. `docs/02_design_system.md` - colours, fonts, building blocks, layout rules.
+6. `docs/03_kinds_reference.md` - every custom motion kind and its options.
+7. `docs/05_lessons_learned.md` - the gotchas that cost time (read before starting).
+8. `docs/04_case_study_proton.md` + `examples/proton/` - the real shot plans of the reference video.
 
 ## Layout
 ```

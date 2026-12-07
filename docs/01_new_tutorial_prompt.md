@@ -14,13 +14,14 @@ Part <N> of the voiceover is on Audio 1 from <T0>s to <T1>s (<voice mp3 path>).
 Raw screen recordings: <paths> (or: none - 100% motion graphics).
 Official assets: <folder>. Facts: <fact sheet>.
 
-Follow the Claude-Tutorials-Skill (SKILL.md): transcribe + verify timing, audit and clean the recordings
+Follow the Claude-Tutorials-Skill (SKILL.md) and its CRITICAL creativity rule (docs/07_creativity_rule.md:
+new opener, new roadmap form, new signature shots/zooms - same clean style; show me CREATIVE_BRIEF.md first): transcribe + verify timing, audit and clean the recordings
 (crop chrome, blur personal data), build word-locked Creamy Gold motion graphics + framed recordings,
 preview gate, one render, QA the encode, cut scenes into Rendered_Scenes/Part<N>, place gaplessly on Video 1
 from <T0>s to <T1>s in a "Part <N>" bin, export verification frames, save the project.
 
 Beat plan:
-1. Roadmap callback - Step <0n> <name> ("<first words>")
+1. Roadmap callback (this video's own roadmap form) - Step <0n> <name> ("<first words>")
 2. ...
 ```
 

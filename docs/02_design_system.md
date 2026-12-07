@@ -12,7 +12,10 @@ Tokens (also `docs/design.json`, the ytb-edit-kit `brand/design.json`):
 | Signals | green `#16A34A` (soft `#DCFCE7`), red `#DC2626` (soft `#FEE2E2`) | check / cross, danger, scanning, breach |
 | Fonts | Montserrat 900 titles, Montserrat 700-800 body, JetBrains Mono 600 labels/URLs/code | auto-downloaded as woff2 by the kit |
 
-## Recurring building blocks
+## Recurring building blocks (style references, NOT templates)
+> The blocks below are how the Proton video looked. Keep their cleanliness, but per `07_creativity_rule.md` every new
+> video invents its own opener, roadmap form, signature shots and zooms. Never paste these as-is into a new video.
+
 - **Wavy 6-step roadmap** (`road`): dotted sine path, numbered nodes, gold progress line. Intro reveals the 6 steps,
   each chapter callback lights its node with the official logo + a detail panel with chips on cue words; done steps
   get green check badges (`checks=True`); the finale `mode="recap"` checks all six then shows the CTA card.

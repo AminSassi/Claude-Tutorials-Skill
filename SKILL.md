@@ -6,7 +6,7 @@ description: Build a SHORT (~2 min) or LONG (7-8 min) "Creamy Gold" motion-graph
 # Claude Tutorials Skill - motion-graphics tutorial pipeline
 
 Proven end-to-end on an 8:26 Proton tutorial (4 parts, 89 word-locked shots, 23 Video-1 clips, 0 gaps, 2 keyed overlays).
-Read this file, then `docs/06_formats_short_long.md`, `docs/02_design_system.md`, `docs/03_kinds_reference.md`, `docs/05_lessons_learned.md`.
+Read this file, then **`docs/07_creativity_rule.md` (CRITICAL)**, `docs/06_formats_short_long.md`, `docs/02_design_system.md`, `docs/03_kinds_reference.md`, `docs/05_lessons_learned.md`.
 
 ## Step 0 - pick the format (SHORT or LONG)
 The client orders two lengths. Ask (or read from the brief) which one, then follow `docs/06_formats_short_long.md`:
@@ -29,6 +29,13 @@ them again in the final report.
    Never substitute another subscribe animation (e.g. a bottom-right or another channel's button).
 Both assets live in `...\Assets\JustTheFix_Subscribe_Glass\`. Verify: export frames while the card plays,
 0 leftover key-green pixels, logo visible top-right in every frame.
+
+## CRITICAL - Be creative every video
+Keep the Creamy Gold editing STYLE (clean, word-locked, framed recordings, one gold focal point), but never repeat the
+IDEAS of earlier videos: a new cold open/title (no "I will teach you from zero" template), a new roadmap form/metaphor
+(the wavy 6-node `road` belongs to the Proton video), new signature shots, new zoom/camera moves and new chapter
+transitions every time. Before `shots.py`, write `CREATIVE_BRIEF.md` (see `docs/07_creativity_rule.md`), show it to the
+creator, check it against the Creative log, and append the video to the log when it is finished.
 
 ## What the creator gives you (per part)
 - The open Premiere project + active sequence (1920x1080, **25 fps** in the reference project - always read it, never assume).
@@ -73,13 +80,15 @@ Both assets live in `...\Assets\JustTheFix_Subscribe_Glass\`. Verify: export fra
 - If a page scrolls continuously where you need highlights, use a **still** frame (highlights must sit on their rows).
 - Plus/paid-only features the creator's free account cannot show -> official UI stills or a motion graphic.
 
-### 4. Write the shot plan `shots.py`
-- Copy the structure from `examples/proton/partN/shots.py`. Set `VOICE="voice.mp3"`, `END_AT=(F1-F0)/25`,
+### 4. Write the creative brief, then the shot plan `shots.py`
+- First write `CREATIVE_BRIEF.md` (big idea, cold open, roadmap form, signature shots, camera palette, chapter
+  transition, avoid list) per `docs/07_creativity_rule.md`. Write the new kinds it needs.
+- Copy only the file *structure* (not the shot ideas) from `examples/proton/partN/shots.py`. Set `VOICE="voice.mp3"`, `END_AT=(F1-F0)/25`,
   `ROAD`, `ROADSUB`, `SECTIONS` (one HyperFrames composition per ~10-30 s chapter), and import the kinds.
 - One shot per visual beat, **2.5-4.5 s** each (a progressive reveal may run longer if something new lands every ~2 s).
 - `at=` is the first words of the beat **exactly as transcribed** (e.g. `"500GB"`, `"ProtonMail"`, `"$0"`); every
   in-shot reveal also lands on its spoken cue word.
-- Section opens with the **roadmap callback** (`kind="road", act=n, checks=True`); never two identical kinds in a row
+- Section opens with the **roadmap callback** in this video's own roadmap form (not a copy of an earlier video's); never two identical kinds in a row
   except a screen-recording sequence (`cont=True` keeps the window still across clips).
 - Visuals are literal: show the exact thing the line says; on-screen text = the creator's words or the fact sheet.
 
@@ -92,7 +101,9 @@ that holds an empty or stale screen.
 (icons on titles, tags touching labels), cards running off-screen, empty canvas while the voice talks, highlight boxes on
 the right target and not lingering after the UI changes, zoom landing on the real content, blur coverage, text at
 y <= 920, nothing under the logo (top-right, x 1780-1920, y 0-150); the Subscribe card plays centred for 8.4 s, so place it on
-a calm card beat, not on a click the viewer must see. Fix -> rebuild ->
+a calm card beat, not on a click the viewer must see. Also run the
+repetition checks of `docs/07_creativity_rule.md` (no kind twice in a row, no kind > ~4 times, opener/roadmap/transition
+not in the Creative log). Fix -> rebuild ->
 re-snapshot only changed times (`--times`).
 
 ### 7. Render once
@@ -117,6 +128,7 @@ boundary and two frames inside every screen clip (recordings must be playing, no
   twice on Video 3, centred, Ultra Key #00B13E, Transparency 75, Pedestal 45; count leftover key-green pixels in
   exported frames (design greens like #16A34A check badges are expected; the key itself must leave 0).
 - `save_project`. Report what changed, every check with numbers, and anything that is not live footage.
+- After the last part, append the video's cold open, roadmap form and signature shots to the Creative log.
 
 ## Non-negotiables (learned the hard way)
 1. Audit before you build, preview before you render, QA the encode before you place.
@@ -127,3 +139,5 @@ boundary and two frames inside every screen clip (recordings must be playing, no
 6. One render per part; never overwrite (`_v01`, `_v02`).
 7. Branding before everything: logo top-right on Video 2 for the whole video + the green-screen Subscribe card
    centred on Video 3 (twice in LONG). Remove the overlay's audio if any reaches Audio 2+.
+8. **Be creative every video**: same clean style, new opener, new roadmap form, new signature shots, zooms and
+   transitions. Never reuse an earlier video's ideas (`docs/07_creativity_rule.md`); log each finished video there.

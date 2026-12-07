@@ -1,0 +1,50 @@
+# CRITICAL RULE - Be creative every video (same style, new ideas)
+
+The creator's verdict after several videos: the editing is clean and good, but **the same things keep repeating**
+(the same title opener, the same "I will teach you from zero" framing, the same wavy 6-step roadmap, the same shot
+kinds in the same order, the same zooms). From now on every new video MUST feel fresh.
+
+## What stays the same (the STYLE - never change)
+- Creamy Gold design system (`02_design_system.md`): cream canvas, white floating cards, ink text, one gold focal
+  element per frame, Montserrat + JetBrains Mono, real logos only.
+- Clean, readable, word-locked timing; a new reveal every ~2 s; no empty canvas while the voice talks.
+- Framed, cropped, privacy-blurred screen recordings; frame-exact placement; all non-negotiables in `SKILL.md`.
+
+## What MUST change every video (the IDEAS)
+1. **Opening / title.** Never reuse a previous opener or title card. No "I will teach you from zero" type template
+   intro. Invent a cold open that comes from THIS topic (a problem shown in motion, a before/after, a surprising number
+   from the fact sheet, the end result first, a mock "price tag" being torn, etc.).
+2. **Roadmap.** The roadmap stays as the spine (intro -> callbacks -> recap) but its **form is new every video**.
+   The wavy dotted 6-node path (`road`) is the Proton video's roadmap - do not reuse it as-is. Pick a metaphor that
+   fits the topic, e.g. a subway/metro line, a build checklist on a clipboard, a progress bar that fills like an
+   install, a folder tree, game levels, a recipe card, a staircase, a delivery/shipping tracker, a terminal log,
+   a map with pins, cards stacking into a deck. Callbacks and the recap must use the same new metaphor.
+3. **Shots.** Do not copy the previous video's shot plan or kind order. Write new kinds (or heavily re-skin old ones)
+   for the topic's own visual metaphors. Re-use from `kinds/` only for neutral helpers (pills, frame chrome, text
+   fitting), never a whole signature scene from an earlier video.
+4. **Zooms and camera.** Vary how we move into the footage: push-in to a target, slow drift, split screen,
+   picture-in-picture, a magnifier/lens on a line of code, cursor-follow, a rack from the full window to a detail,
+   a step-by-step "spotlight" dim. No single zoom style more than ~3 times in a video.
+5. **Transitions between chapters.** Invent a chapter transition tied to the roadmap metaphor (the train arrives at
+   the next station, the checklist item ticks and slides up, the bar fills to the next notch...).
+
+## Mandatory creative step before writing `shots.py`
+Write `videos/<slug>/CREATIVE_BRIEF.md` and show it to the creator in chat (short) before building:
+- **Big idea:** one sentence - the visual metaphor of this video and why it fits the topic.
+- **Cold open:** what the first 5-10 s show (must differ from every entry in the log below).
+- **Roadmap form:** the metaphor, how the intro, callbacks and recap look.
+- **Signature shots:** 3-5 new shots that exist only in this video.
+- **Camera palette:** the zoom/movement styles used and roughly where.
+- **Chapter transition:** how we move from one step to the next.
+- **Avoid list:** copy the previous videos' openers, roadmaps and signature shots from the log and confirm none repeat.
+
+## Repetition checks (add to the preview gate)
+- No kind used twice in a row (screen-recording runs with `cont=True` excepted).
+- No single non-recording kind used more than ~4 times in the whole video.
+- Opener, roadmap form and chapter transition are not in the log below.
+- At least 3 brand-new kinds were written for this video.
+
+## Creative log (append one line per finished video - never reuse what is listed)
+| Video | Cold open | Roadmap form | Signature shots |
+|---|---|---|---|
+| Proton (8:26) | scan / ad-profile feed, "leave Big Tech" kinetic words, juggling 5 apps, bills | wavy dotted sine path, 6 numbered nodes, gold progress line, chips panel, green checks, recap + CTA card | orbit of logos around a shield, cipher scramble, lock cards, versus, counter |
