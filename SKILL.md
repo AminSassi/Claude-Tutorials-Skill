@@ -27,8 +27,11 @@ them again in the final report.
    Key Color #00B13E, Transparency 75, Pedestal 45. LONG: once at ~45-55 % on a calm card beat, once on the
    "hit subscribe" line of the outro. SHORT: once, on the outro line. Script: `tools/premiere/03_overlay_ultra_key.jsx`.
    Never substitute another subscribe animation (e.g. a bottom-right or another channel's button).
-Both assets live in `...\Assets\JustTheFix_Subscribe_Glass\`. Verify: export frames while the card plays,
-0 leftover key-green pixels, logo visible top-right in every frame.
+All 3 channel branding files are **bundled directly inside this repo under `branding/`** (so every PC has them immediately after `git clone` — no external folder needed):
+- `branding/JustTheFix_logo_circle.png` (Video 2 top-right logo)
+- `branding/JustTheFix_Subscribe_Glass_GreenScreen.mp4` (Video 3 centred Subscribe card, key `#00B13E`)
+- `branding/JustTheFix_Subscribe_BottomRight_Animated.mp4` (Video 3 bottom-right Subscribe card, key `#00AF3D`)
+Verify: export frames while the card plays, 0 leftover key-green pixels, logo visible top-right in every frame.
 
 ## CRITICAL - Spontaneous human scripts (never formal AI-speak)
 Whenever writing or revising a voiceover script, follow **`docs/09_spontaneous_script_rule.md`** strictly:
@@ -59,7 +62,7 @@ creator, check it against the Creative log, and append the video to the log when
 - Node 22 + `npx hyperframes@0.8.226` (HTML -> MP4, frame-accurate).
 - FFmpeg **with ffprobe** (HyperFrames silently fails without ffprobe). If not on PATH, download the Gyan essentials zip,
   extract `ffmpeg.exe` + `ffprobe.exe`, and prepend that `bin` to PATH only for render commands.
-- ytb-edit-kit (github.com/Mohcen56/ytb-edit-kit) + the `END_AT` patch in `patches/build_py_END_AT.md`.
+- ytb-edit-kit (github.com/Mohcen56/ytb-edit-kit) configured via **`python tools/setup_new_pc.py`** (automatically clones `ytb-edit-kit`, installs `docs/design.json` -> `brand/design.json` so Creamy Gold `#F5F4EE` is active instead of the dark default fallback, applies the `END_AT` patch in `patches/build_py_END_AT.md`, and syncs `kinds/*.py` into `videos/_shared_kinds/`).
 - Premiere Pro MCP (`execute_extendscript`, `import_media`, `save_project`) - placement is done with ExtendScript in ticks.
 - This repo's `kinds/` (custom motion kinds) and `tools/`.
 

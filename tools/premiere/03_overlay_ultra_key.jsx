@@ -1,7 +1,10 @@
 // Channel Subscribe card (green screen, full-frame, centred) on Video 3 at exact frames + Ultra Key, Motion untouched.
 // LONG: twice (mid-video calm beat + outro "hit subscribe"); SHORT: once. 8.4 s = 210 frames at 25 fps.
 // Step A (QE DOM adds the effect), step B (standard DOM sets the values). Run as one script.
-var SRC = "D:\\Work\\EDITS\\Ahmed Abida\\Assets\\JustTheFix_Subscribe_Glass\\JustTheFix_Subscribe_Glass_GreenScreen.mp4";
+// Bundled inside this repo's branding/ folder (replace <REPO> with your local Claude-Tutorials-Skill clone path):
+//   - Centred full-frame card: <REPO>\\branding\\JustTheFix_Subscribe_Glass_GreenScreen.mp4  (KEY = [255, 0, 177, 62] / #00B13E)
+//   - Bottom-right glass card: <REPO>\\branding\\JustTheFix_Subscribe_BottomRight_Animated.mp4 (KEY = [255, 0, 175, 61] / #00AF3D)
+var SRC = "<REPO>\\branding\\JustTheFix_Subscribe_Glass_GreenScreen.mp4";
 var BIN = "Subscribe Overlay";
 var STARTS = [4930, 10312];          // timeline frames (Local AI tutorial); clip must end before the video end
 var TRACK = 2;                       // Video 3

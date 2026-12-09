@@ -21,14 +21,17 @@ Second proof: a 7:03 Local AI tutorial (Ollama + Open WebUI + Whisper, 4 parts, 
 
 ## Layout
 ```
-SKILL.md                     pipeline (Claude Code skill)
-kinds/                       custom motion kinds (proton_kinds -> p2 -> p3 -> p4)
-tools/                       audit_recording, check_premiere_audio, prep_recs_template, qa_preview, qa_render, cut_scenes
-tools/premiere/              ExtendScript for the Premiere MCP: inspect, import+place by ticks, overlay+Ultra Key, export frames
-patches/                     one-line ytb-edit-kit patch (END_AT) + kit gotchas
-examples/proton/partN/       shots.py + prep_recs.py of the reference video
-examples/localai/            shots.py per part + prep scripts of the Local AI tutorial (kinds/ai_kinds.py, ai2_kinds.py)
-docs/                        design system, thumbnail system, spontaneous script rule, creativity rule, kinds reference, prompts, lessons
+SKILL.md                     pipeline (Claude Code / Antigravity skill)
+branding/                    bundled JustTheFix channel logo + green-screen Subscribe MP4 overlays (works on any PC)
+kinds/                       reusable motion kinds: proton_kinds, p2-p4, ai/ai2, serein_kinds (road3/scard), mangayomi_kinds (frame2)
+tools/                       setup_new_pc.py (1-cmd bootstrap), audit_recording, check_premiere_audio, qa_preview, qa_render, cut_scenes
+tools/premiere/              ExtendScript for Premiere MCP: inspect, import+place by ticks, overlay+Ultra Key, export frames, top-right logo
+patches/                     one-line ytb-edit-kit patch (END_AT) + kit gotchas (auto-applied by tools/setup_new_pc.py)
+examples/proton/partN/       shots.py + prep_recs.py of the 8:26 LONG reference video
+examples/localai/            shots.py per part + prep scripts of the 7:03 Local AI LONG tutorial
+examples/luna/               CREATIVE_BRIEF.md of the 6:24 Luna Translator LONG tutorial ("The Caption Track" metaphor)
+examples/short_appinstaller/ prep_recs.py + appinstaller_kinds.py + shots.py of a complete ~2:40 SHORT tutorial
+docs/                        design system (+ design.json), thumbnail system, spontaneous script rule, creativity rule, kinds reference
 docs/thumbnails/             compact 16:9 visual reference thumbnails (Dark 3D Glass, Dark Neon Beam, Creamy Gold)
 ```
 
@@ -36,8 +39,13 @@ docs/thumbnails/             compact 16:9 visual reference thumbnails (Dark 3D G
 Windows, Premiere Pro + Premiere MCP, Python 3.12 (faster-whisper, numpy, Pillow), Node 22, FFmpeg **with ffprobe**,
 [ytb-edit-kit](https://github.com/Mohcen56/ytb-edit-kit) (MIT) with the `END_AT` patch, HyperFrames 0.8.226 via npx.
 
-## Install as a Claude Code skill
-Copy (or clone) this repo to `~/.claude/skills/claude-tutorials/` - Claude Code picks up `SKILL.md` automatically.
-Put the `kinds/*.py` next to each video's `shots.py`, or keep the `sys.path` lines used in `examples/`.
+## First-time setup on a new PC (1 command)
+1. Clone this repository anywhere (or directly into `~/.claude/skills/claude-tutorials/` for Claude Code):
+   ```bash
+   git clone https://github.com/AminSassi/Claude-Tutorials-Skill.git
+   cd Claude-Tutorials-Skill
+   python tools/setup_new_pc.py
+   ```
+2. `setup_new_pc.py` automatically clones `Mohcen56/ytb-edit-kit`, installs our Creamy Gold `docs/design.json` into `ytb-edit-kit/brand/design.json` (so it never falls back to dark neutral mode), patches `tools/edit_kit/build.py` with `END_AT`, syncs all `kinds/*.py` into `ytb-edit-kit/videos/_shared_kinds/`, and verifies Python (`faster-whisper`, `Pillow`, `numpy`), Node 22, FFmpeg + `ffprobe`, and the bundled `branding/` assets.
 
-Media (voiceovers, recordings, renders, logos) is intentionally not in the repo - see `.gitignore`.
+Raw tutorial media (per-video voiceovers, raw OBS recordings, rendered MP4s) stays local - see `.gitignore`. Channel `branding/` and `docs/thumbnails/` references ARE committed so every PC has the full look immediately.

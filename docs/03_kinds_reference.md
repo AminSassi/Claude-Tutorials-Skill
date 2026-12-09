@@ -53,6 +53,10 @@ total), `bundle` (4 logos -> one plan), `perks` (3 feature cards), `half` (two b
 reset disabled, lose both), `adtrack` (AI chatbot + ad-tracking tags), `lumocard` (product logo card),
 `cta_card` (builder for `road mode="recap"`: partner-link CTA with two chips).
 
+## serein_kinds.py & mangayomi_kinds.py (SHORT-tutorial helpers & `frame2`)
+- `serein_kinds.py`: `road3` (3-node horizontal roadmap with `intro=True`, `act=0..2`, `mode="recap"` — re-skin or replace with a fresh metaphor per `07_creativity_rule.md`), `show(js, sel, at, P)` slide-up helper, `scard` (white rounded icon card + `.gold` border variant), `sbar` (progress/benchmark bars), `szero` (giant `0` stat card). Override `SK.slogo` with the tool's trimmed PNG mark.
+- `mangayomi_kinds.py`: `frame2` — identical to `p2_kinds.frame`, except cues in `marks`, `chips`, `zoom`, and `callouts` accept **either** a spoken word string (`"detect"`) **or** an exact timeline `float` second (`137.4`), which prevents cue collisions when a word repeats. See `examples/short_appinstaller/shots.py`.
+
 ## Writing a new kind (pattern)
 ```python
 def k_mykind(s, t, e, d, I, W, P, R, fx, t0):
