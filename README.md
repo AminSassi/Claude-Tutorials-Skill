@@ -9,13 +9,15 @@ Second proof: a 7:03 Local AI tutorial (Ollama + Open WebUI + Whisper, 4 parts, 
 
 ## Start here
 1. **`SKILL.md`** - the 10-step loop for building one part (the agent follows this).
-2. **`docs/07_creativity_rule.md` - CRITICAL: same clean style, but new opener, roadmap, shots and zooms every video.**
-3. `docs/06_formats_short_long.md` - SHORT vs LONG: words, parts, roadmap, shots, overlays.
-4. `docs/01_new_tutorial_prompt.md` - copy-paste prompts per part and for the final polish.
-5. `docs/02_design_system.md` - colours, fonts, building blocks, layout rules.
-6. `docs/03_kinds_reference.md` - every custom motion kind and its options.
-7. `docs/05_lessons_learned.md` - the gotchas that cost time (read before starting).
-8. `docs/04_case_study_proton.md` + `examples/proton/` - the real shot plans of the reference video.
+2. **`docs/09_spontaneous_script_rule.md` - CRITICAL: write spontaneous, human-sounding scripts (never formal AI-speak).**
+3. **`docs/08_thumbnail_system.md` + `docs/thumbnails/` - CRITICAL: our Dark 3D Frosted-Glass / Neon Studio & Creamy Gold thumbnail system (with visual references + copy-paste prompts).**
+4. **`docs/07_creativity_rule.md` - CRITICAL: same clean style, but new opener, roadmap, shots and zooms every video.**
+5. `docs/06_formats_short_long.md` - SHORT vs LONG: words, parts, roadmap, shots, overlays.
+6. `docs/01_new_tutorial_prompt.md` - copy-paste prompts per part and for the final polish.
+7. `docs/02_design_system.md` - colours, fonts, building blocks, layout rules.
+8. `docs/03_kinds_reference.md` - every custom motion kind and its options.
+9. `docs/05_lessons_learned.md` - the gotchas that cost time (read before starting).
+10. `docs/04_case_study_proton.md` + `examples/proton/` - the real shot plans of the reference video.
 
 ## Layout
 ```
@@ -26,7 +28,8 @@ tools/premiere/              ExtendScript for the Premiere MCP: inspect, import+
 patches/                     one-line ytb-edit-kit patch (END_AT) + kit gotchas
 examples/proton/partN/       shots.py + prep_recs.py of the reference video
 examples/localai/            shots.py per part + prep scripts of the Local AI tutorial (kinds/ai_kinds.py, ai2_kinds.py)
-docs/                        design system, kinds reference, prompts, case study, lessons
+docs/                        design system, thumbnail system, spontaneous script rule, creativity rule, kinds reference, prompts, lessons
+docs/thumbnails/             compact 16:9 visual reference thumbnails (Dark 3D Glass, Dark Neon Beam, Creamy Gold)
 ```
 
 ## Requirements

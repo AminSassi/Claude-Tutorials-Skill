@@ -48,3 +48,4 @@ Write `videos/<slug>/CREATIVE_BRIEF.md` and show it to the creator in chat (shor
 | Video | Cold open | Roadmap form | Signature shots |
 |---|---|---|---|
 | Proton (8:26) | scan / ad-profile feed, "leave Big Tech" kinetic words, juggling 5 apps, bills | wavy dotted sine path, 6 numbered nodes, gold progress line, chips panel, green checks, recap + CTA card | orbit of logos around a shield, cipher scramble, lock cards, versus, counter |
+| Doory (7:06) | Canva-style paywall tag snaps open, feature tiles, "No paid plan" stickers, Doory wordmark built from letters | Design LAYERS panel: 6 locked layers unlock one by one and each drops an element onto a SUMMER SALE poster; camera dives into the layer thumbnail for the step title; recap = all layers visible + finished poster | coffee loader, Guest/Admin doors, empty template shelves, deal-out template cards, 3D layer stack, live resize, token keycard, Claude building the poster piece by piece |

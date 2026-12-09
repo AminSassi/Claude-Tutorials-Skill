@@ -6,7 +6,7 @@ description: Build a SHORT (~2 min) or LONG (7-8 min) "Creamy Gold" motion-graph
 # Claude Tutorials Skill - motion-graphics tutorial pipeline
 
 Proven end-to-end on an 8:26 Proton tutorial (4 parts, 89 word-locked shots, 23 Video-1 clips, 0 gaps, 2 keyed overlays).
-Read this file, then **`docs/07_creativity_rule.md` (CRITICAL)**, `docs/06_formats_short_long.md`, `docs/02_design_system.md`, `docs/03_kinds_reference.md`, `docs/05_lessons_learned.md`.
+Read this file, then **`docs/09_spontaneous_script_rule.md` (CRITICAL - spontaneous human scripts)**, **`docs/08_thumbnail_system.md` (CRITICAL - 3D Dark Glass & Creamy Gold thumbnail system + visual refs in `docs/thumbnails/`)**, **`docs/07_creativity_rule.md` (CRITICAL)**, `docs/06_formats_short_long.md`, `docs/02_design_system.md`, `docs/03_kinds_reference.md`, `docs/05_lessons_learned.md`.
 
 ## Step 0 - pick the format (SHORT or LONG)
 The client orders two lengths. Ask (or read from the brief) which one, then follow `docs/06_formats_short_long.md`:
@@ -29,6 +29,16 @@ them again in the final report.
    Never substitute another subscribe animation (e.g. a bottom-right or another channel's button).
 Both assets live in `...\Assets\JustTheFix_Subscribe_Glass\`. Verify: export frames while the card plays,
 0 leftover key-green pixels, logo visible top-right in every frame.
+
+## CRITICAL - Spontaneous human scripts (never formal AI-speak)
+Whenever writing or revising a voiceover script, follow **`docs/09_spontaneous_script_rule.md`** strictly:
+- Sound like a real human friend showing a cool tool over their shoulder — natural contractions (`it's`, `you're`, `don't`, `here's`), punchy short spoken reactions (*"Now watch this."*, *"Don't worry, you'll only paste two lines."*, *"Here's the part most videos skip."*), and plain everyday pictures instead of jargon.
+- **Zero formal/LLM phrasing** (*"In today's video we will explore"*, *"utilize"*, *"leverage"*, *"seamlessly"*, *"natively handles"*, *"monolithic"*), and never read ugly raw URLs or paths character-by-character out loud while the screen graphic already displays them.
+
+## CRITICAL - Channel thumbnail system (Dark 3D Glass Studio & Creamy Gold)
+Whenever generating thumbnails, follow **`docs/08_thumbnail_system.md`** and visually inspect **`docs/thumbnails/*.jpg`** first:
+- Always deliver **2 16:9 thumbnails (`1920x1080`, JPEG `< 2 MB`)**: our flagship **Dark 3D Frosted-Glass / Dark Neon Studio** style (Style 1A Emerald-to-Gold Glass Hub or Style 1B Dark Neon Impact Box + 3D Object Beam) plus a second variation (either the other Dark 3D variant or Creamy Gold Editorial).
+- **NEVER paste flat raw desktop screenshots** (tiny 12 px UI text is unreadable on mobile). Turn the UI into an oversized 3D frosted-glass sculpture with 3-4 giant mobile-readable rows/switches, the tool's real icon/mascot, and 3D glass medallions or a 3D physical metaphor object. Visually inspect every letter (including Arabic/non-Latin text) before saving.
 
 ## CRITICAL - Be creative every video
 Keep the Creamy Gold editing STYLE (clean, word-locked, framed recordings, one gold focal point), but never repeat the
@@ -141,3 +151,5 @@ boundary and two frames inside every screen clip (recordings must be playing, no
    centred on Video 3 (twice in LONG). Remove the overlay's audio if any reaches Audio 2+.
 8. **Be creative every video**: same clean style, new opener, new roadmap form, new signature shots, zooms and
    transitions. Never reuse an earlier video's ideas (`docs/07_creativity_rule.md`); log each finished video there.
+9. **Spontaneous human scripts always**: casual, warm, contracted spoken English (`docs/09_spontaneous_script_rule.md`) - never stiff formal AI narration or character-by-character URL reading.
+10. **3D Dark Glass thumbnail standard**: inspect `docs/thumbnails/*.jpg` and follow `docs/08_thumbnail_system.md` - never ship flat pasted desktop screenshots; deliver verified `1920x1080` (`< 2 MB`) JPGs.

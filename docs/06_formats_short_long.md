@@ -36,8 +36,6 @@ Creamy Gold design system and every non-negotiable are identical for both.
 `n = len(ROAD)` (space the nodes evenly along the wave, size the pill text from `n`) and preview it before use.
 Until then, short tutorials open each chapter with a big step pill (`words` / a one-line step card) instead of the road.
 
-## Script prompts
-- Short: "Write a ~2-minute (300-360 words) tutorial script: 5-second hook, 3 steps, one-line recap + CTA.
-  One ElevenLabs block."
-- Long: "Write a 7-8 minute (1,150-1,350 words) tutorial script: 20-second hook with proof, 5-6 step roadmap,
-  every step from zero, recap + CTA. Split into 4 ElevenLabs blocks at chapter boundaries."
+## Script prompts (MUST follow `docs/09_spontaneous_script_rule.md` - spontaneous human tone, never formal AI-speak)
+- Short: "Write a spontaneous, casual, human-sounding ~2-minute (300-360 words) tutorial script per `docs/09_spontaneous_script_rule.md`: 5-second relatable hook, 3 steps, one-line recap + CTA. Contractions, punchy spoken reactions, zero corporate AI words, no character-by-character URLs. One ElevenLabs block + 2 thumbnails per `docs/08_thumbnail_system.md`."
+- Long: "Write a spontaneous, casual, human-sounding 7-8 minute (1,150-1,350 words) tutorial script per `docs/09_spontaneous_script_rule.md`: 20-second hook with proof, 5-6 step roadmap, every step from zero with honest real-world tips, recap + CTA. Split into 4 ElevenLabs blocks at chapter boundaries + 2 thumbnails per `docs/08_thumbnail_system.md`."
