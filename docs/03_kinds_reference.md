@@ -25,7 +25,7 @@ Rename/re-skin for a new brand by editing `LOGO`, `ROADK`, colours and copy - th
 ## p2_kinds.py (screen window + Mail/VPN)
 | kind | what | options |
 |---|---|---|
-| `frame` | **framed screen recording or still** | `src, cw, ch` (crop size), `width, top, label, still, cont`, `marks=[(x,y,w,h,cue[,hold])]` in crop px, `zoom=(scale,cx,cy,cue)`, `chips=[(text,cue|None,cls,icon)]`, `callouts=[(text,cls,icon,x,y,"L"|"R",cue)]` |
+| `frame` | **framed screen recording or still** | `src, cw, ch` (crop size), `width, top, label, still, cont`, `marks=[(x,y,w,h,cue[,hold])]` in crop px (measure on a full-res clip frame, verify with `tools/mark_check.py`), `zoom=(scale,cx,cy,cue)`, `chips=[(text,cue|None,cls,icon)]`, `callouts=[(text,cls,icon,x,y,"L"|"R",cue)]` |
 | `trapped` | Gmail card fills then padlocks | |
 | `easyswitch` | rows fly through a "migration tool" pill into the product | |
 | `forward` | envelopes forwarded + encrypted into an inbox | |

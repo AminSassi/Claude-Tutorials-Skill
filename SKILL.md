@@ -109,10 +109,23 @@ creator, check it against the Creative log, and append the video to the log when
 `python tools/edit_kit/build.py videos/<slug>_partN` -> read the shot table: each shot's start/length; fix any shot
 that holds an empty or stale screen.
 
+### 5.5 Mark gate - every yellow highlight box (NEVER place a mark by eye)
+Highlight boxes (`marks=[(x, y, w, h, cue[, hold])]` on `frame` shots) are in **clip pixels** (`cw` x `ch` = the cut
+clip's size). Guessing them from a scaled contact sheet put boxes beside their button in several videos, and boxes
+stayed on after a click changed the screen (the Accept box floating over a progress bar).
+- Measure each box on a **full-resolution frame of the cut clip** at the moment the mark appears (draw a 50 px grid), and
+  box the whole control (button pill / whole row) with ~0-4 px margin.
+- Find when the UI under the box changes (frame-diff the clip) and give the mark a `hold` that ends before it.
+- Run `python tools/mark_check.py videos/<slug>_partN` -> it grabs the real clip frame at mark-on and mark-off, draws the
+  mark (red) and a detected element box (cyan), and flags `OFF` (box more than 10 px away from the control) or `MOVED`
+  (the screen under the box changed before the mark hides). Read every `qa_marks/*.jpg`; fix until `0 to fix`.
+  A deliberately composite box (label + toggle row) that the detector can't see as one element: check the sheet, then
+  list the shot's `at` in `MARK_OK = {...}` in shots.py.
+
 ### 6. Preview gate (NEVER encode to find errors)
 `python tools/qa_preview.py videos/<slug>_partN` -> 3 frames per shot. Read every sheet. Check: text overflow, overlaps
 (icons on titles, tags touching labels), cards running off-screen, empty canvas while the voice talks, highlight boxes on
-the right target and not lingering after the UI changes, zoom landing on the real content, blur coverage, text at
+the right target and not lingering after the UI changes (`tools/mark_check.py` must already report 0 to fix), zoom landing on the real content, blur coverage, text at
 y <= 920, nothing under the logo (top-right, x 1780-1920, y 0-150); the Subscribe card plays centred for 8.4 s, so place it on
 a calm card beat, not on a click the viewer must see. Also run the
 repetition checks of `docs/07_creativity_rule.md` (no kind twice in a row, no kind > ~4 times, opener/roadmap/transition
@@ -156,3 +169,11 @@ boundary and two frames inside every screen clip (recordings must be playing, no
    transitions. Never reuse an earlier video's ideas (`docs/07_creativity_rule.md`); log each finished video there.
 9. **Spontaneous human scripts always**: casual, warm, contracted spoken English (`docs/09_spontaneous_script_rule.md`) - never stiff formal AI narration or character-by-character URL reading.
 10. **3D Dark Glass thumbnail standard**: inspect `docs/thumbnails/*.jpg` and follow `docs/08_thumbnail_system.md` - never ship flat pasted desktop screenshots; deliver verified `1920x1080` (`< 2 MB`) JPGs.
+11. **Marks are measured, never eyeballed**: every highlight box is checked on the real clip frame with
+    `tools/mark_check.py` (0 OFF / 0 MOVED) before preview and render; a box that outlives its button gets a `hold`.
+
+## YouTube metadata (after placement)
+Write `YOUTUBE METADATA - [Title].txt` next to the README: title options, description with chapters, tags, pinned comment, settings.
+**Never use `<` or `>` anywhere in it** (YouTube Studio rejects the description: "chevrons not allowed"). Write menu paths with
+`→` ("Settings → Plugins"), never `>` or `->`. Check with `grep -n "[<>]" "YOUTUBE METADATA - *.txt"` = no hits before handing over.
+Ship `THUMBNAIL PROMPTS - [Title].txt` with it, unasked: 2 prompts (docs/08 Style 1A + Style 1B) + the logo to attach.

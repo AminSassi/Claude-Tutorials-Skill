@@ -60,3 +60,12 @@
   around the moment the voice names ("and it answers"), then fit.
 - **Highlight timing on real footage**: a mark must sit on the button while it still exists; re-time the clip so the
   click happens after the voice cue, and give the mark a `hold`.
+
+## Highlight boxes (LocalSend SHORT, Dec 2026 - repeated across several videos)
+- **Misaligned marks**: box coordinates were estimated from 480 px-wide contact-sheet thumbnails and landed 20-80 px
+  beside the target (Accept button, EXE Installer row). Marks are in clip pixels: measure on a full-res clip frame.
+- **Lingering marks**: a mark without `hold` stays to the end of the shot; after the click the UI changed and the box sat
+  over an empty part of the new screen. Frame-diff the clip to find the change, set `hold` to end just before it.
+- `tools/mark_check.py` now automates both checks (OFF / MOVED) and writes zoomed on/off sheets - run it after every
+  build that touches a `frame` shot, before `qa_preview.py`.
+- YouTube Studio rejects `<` / `>` in descriptions; use `→`.

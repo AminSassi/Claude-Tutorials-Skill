@@ -24,7 +24,7 @@ Second proof: a 7:03 Local AI tutorial (Ollama + Open WebUI + Whisper, 4 parts, 
 SKILL.md                     pipeline (Claude Code / Antigravity skill)
 branding/                    bundled JustTheFix channel logo + green-screen Subscribe MP4 overlays (works on any PC)
 kinds/                       reusable motion kinds: proton_kinds, p2-p4, ai/ai2, serein_kinds (road3/scard), mangayomi_kinds (frame2)
-tools/                       setup_new_pc.py (1-cmd bootstrap), audit_recording, check_premiere_audio, qa_preview, qa_render, cut_scenes
+tools/                       setup_new_pc.py (1-cmd bootstrap), audit_recording, check_premiere_audio, mark_check, qa_preview, qa_render, cut_scenes
 tools/premiere/              ExtendScript for Premiere MCP: inspect, import+place by ticks, overlay+Ultra Key, export frames, top-right logo
 patches/                     one-line ytb-edit-kit patch (END_AT) + kit gotchas (auto-applied by tools/setup_new_pc.py)
 examples/proton/partN/       shots.py + prep_recs.py of the 8:26 LONG reference video
