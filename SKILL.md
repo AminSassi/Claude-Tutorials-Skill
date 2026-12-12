@@ -6,7 +6,7 @@ description: Build a SHORT (~2 min) or LONG (7-8 min) "Creamy Gold" motion-graph
 # Claude Tutorials Skill - motion-graphics tutorial pipeline
 
 Proven end-to-end on an 8:26 Proton tutorial (4 parts, 89 word-locked shots, 23 Video-1 clips, 0 gaps, 2 keyed overlays).
-Read this file, then **`docs/09_spontaneous_script_rule.md` (CRITICAL - spontaneous human scripts)**, **`docs/08_thumbnail_system.md` (CRITICAL - 3D Dark Glass & Creamy Gold thumbnail system + visual refs in `docs/thumbnails/`)**, **`docs/07_creativity_rule.md` (CRITICAL)**, `docs/06_formats_short_long.md`, `docs/02_design_system.md`, `docs/03_kinds_reference.md`, `docs/05_lessons_learned.md`.
+Read this file, then **`docs/10_value_over_features_rule.md` (CRITICAL - big viewer profit over boring feature tours)**, **`docs/09_spontaneous_script_rule.md` (CRITICAL - spontaneous human scripts)**, **`docs/08_thumbnail_system.md` (CRITICAL - 3D Dark Glass & Creamy Gold thumbnail system + visual refs in `docs/thumbnails/`)**, **`docs/07_creativity_rule.md` (CRITICAL)**, `docs/06_formats_short_long.md`, `docs/02_design_system.md`, `docs/03_kinds_reference.md`, `docs/05_lessons_learned.md`.
 
 ## Step 0 - pick the format (SHORT or LONG)
 The client orders two lengths. Ask (or read from the brief) which one, then follow `docs/06_formats_short_long.md`:
@@ -32,6 +32,11 @@ All 3 channel branding files are **bundled directly inside this repo under `bran
 - `branding/JustTheFix_Subscribe_Glass_GreenScreen.mp4` (Video 3 centred Subscribe card, key `#00B13E`)
 - `branding/JustTheFix_Subscribe_BottomRight_Animated.mp4` (Video 3 bottom-right Subscribe card, key `#00AF3D`)
 Verify: export frames while the card plays, 0 leftover key-green pixels, logo visible top-right in every frame.
+
+## CRITICAL - Big viewer profit over boring feature tours
+Whenever planning a roadmap or writing a script, follow **`docs/10_value_over_features_rule.md`** strictly:
+- **Never drag out boring feature/tab/menu tours across the video.** Mention features **fast** (1-2 punchy lines inside the action) and spend the runtime on **real, practical workflows, stealable recipes, and money/time/quota-saving tricks** that give viewers huge immediate profit from watching.
+- Every step on the roadmap must deliver a concrete viewer win (something useful they can actually do/automate/fix right away), never a dry product-manual chapter.
 
 ## CRITICAL - Spontaneous human scripts (never formal AI-speak)
 Whenever writing or revising a voiceover script, follow **`docs/09_spontaneous_script_rule.md`** strictly:
@@ -171,6 +176,7 @@ boundary and two frames inside every screen clip (recordings must be playing, no
 10. **3D Dark Glass thumbnail standard**: inspect `docs/thumbnails/*.jpg` and follow `docs/08_thumbnail_system.md` - never ship flat pasted desktop screenshots; deliver verified `1920x1080` (`< 2 MB`) JPGs.
 11. **Marks are measured, never eyeballed**: every highlight box is checked on the real clip frame with
     `tools/mark_check.py` (0 OFF / 0 MOVED) before preview and render; a box that outlives its button gets a `hold`.
+12. **Big viewer profit over boring feature tours**: follow `docs/10_value_over_features_rule.md` - mention features fast inside real, high-payoff workflows and stealable tricks; never pad a video with dry menu/feature lectures.
 
 ## YouTube metadata (after placement)
 Write `YOUTUBE METADATA - [Title].txt` next to the README: title options, description with chapters, tags, pinned comment, settings.
