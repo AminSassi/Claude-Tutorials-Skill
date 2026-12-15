@@ -3,7 +3,7 @@
 ## Start a new tutorial (pre-production: script + recording guide + thumbnails)
 Pick the format first (`docs/06_formats_short_long.md`), then follow **`docs/10_value_over_features_rule.md`** (CRITICAL: big practical profit for the viewer — real workflows & stealable tricks, mention features fast inside the action, never boring feature tours), **`docs/09_spontaneous_script_rule.md`** (CRITICAL: spontaneous, casual, human-sounding voiceover — contractions, punchy reactions, zero formal AI-speak, never read raw URLs character-by-character), and **`docs/08_thumbnail_system.md`** (inspect `docs/thumbnails/*.jpg` first and generate 2 verified `1920x1080` `< 2 MB` thumbnails in our Dark 3D Frosted-Glass / Dark Neon Studio & Creamy Gold styles — never flat pasted desktop screenshots):
 - SHORT ~2 min: 300-360 words, 3 steps, 1 ElevenLabs block (1 part).
-- LONG 7-8 min: 1,150-1,350 words, 5-6 step roadmap, 4 ElevenLabs blocks (4 parts).
+- LONG 7-8 min: 1,150-1,350 words, 5-6 step roadmap, ONE paste-ready VOICEOVER_FULL.txt (no "Part" headings; I split it into 4 parts myself after transcription). Ship the README OBS step-by-step recording guide in Desktop\<Tool> Tutorial\ with it.
 
 Use the ytb-edit-kit 4-6 short screen recordings checklist (SHORT: 2-3 clips). Record each part's VO as one MP3 and drop it on Audio 1 back-to-back.
 
