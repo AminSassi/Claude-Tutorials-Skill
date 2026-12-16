@@ -15,6 +15,19 @@ The client orders two lengths. Ask (or read from the brief) which one, then foll
   every step shown from zero (download page -> install -> first launch -> proof).
 The 10-step loop below is the same for both; only the counts change.
 
+## Step 0.2 - one Desktop folder per video FIRST (SHORT and LONG)
+**Everything about a video lives in `Desktop\<Tool> Tutorial\`.** Create it before writing the script, and never hand over
+a script only in chat or in a temporary folder. Pre-production is done only when the folder holds:
+1. `VOICEOVER_FULL.txt` - the raw spoken text only, ready to paste into ElevenLabs (no headings, no notes).
+2. `SCRIPT - <Tool> Tutorial.md` - each voice section matched to what is on screen and to its recording.
+3. `FACT SHEET - <Tool>.md` - test results, sources, the tool's licence (is a monetised video allowed?), what is not verified yet.
+4. `README - <Tool> Tutorial (OBS Recording Guide).txt` - numbered recordings matched to voice lines, plus privacy traps.
+5. `THUMBNAIL PROMPTS - <Tool>.txt` - 2 prompts (docs/08), with the tool's real logo saved beside it as a PNG.
+6. `YOUTUBE METADATA - <Tool>.txt` - a draft; chapters are filled in after the edit. No chevrons.
+
+Later the same folder gets the recordings, the voiceover MP3, `edit\` and the final MP4.
+Check: list the folder and confirm all 6 files (and the logo) exist before saying pre-production is done.
+
 ## Step 0.5 - channel branding FIRST (big rule, before any part is placed)
 Every video of the channel carries the same two branding layers. Put them on the timeline before Part 1, and check
 them again in the final report.
@@ -177,6 +190,8 @@ boundary and two frames inside every screen clip (recordings must be playing, no
 11. **Marks are measured, never eyeballed**: every highlight box is checked on the real clip frame with
     `tools/mark_check.py` (0 OFF / 0 MOVED) before preview and render; a box that outlives its button gets a `hold`.
 12. **Big viewer profit over boring feature tours**: follow `docs/10_value_over_features_rule.md` - mention features fast inside real, high-payoff workflows and stealable tricks; never pad a video with dry menu/feature lectures.
+13. **One Desktop folder per video, from the first file** (Step 0.2): `Desktop\<Tool> Tutorial\` holds everything, for
+    SHORT and LONG. A script that exists only in the chat is not a delivery.
 
 ## YouTube metadata (after placement)
 Write `YOUTUBE METADATA - [Title].txt` next to the README: title options, description with chapters, tags, pinned comment, settings.
