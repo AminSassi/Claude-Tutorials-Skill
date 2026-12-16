@@ -25,6 +25,14 @@ a script only in chat or in a temporary folder. Pre-production is done only when
 5. `THUMBNAIL PROMPTS - <Tool>.txt` - 2 prompts (docs/08), with the tool's real logo saved beside it as a PNG.
 6. `YOUTUBE METADATA - <Tool>.txt` - a draft; chapters are filled in after the edit. No chevrons.
 
+**Claude does the recording prep, never the creator.** The README has no "BEFORE YOU START" to-do list. Before handing it
+over, make the demo files (real, playable, nothing private, never overwriting anything), sample text, test folders and
+anything else the shots need, and check them. The README opens with `ALREADY DONE FOR YOU` (what was made and where),
+then goes straight to Recording 1.
+- When the creator says they are about to record, do the last-minute prep too: check open windows, notifications and
+  leftovers. Ask once before closing apps with possible unsaved work, changing a Windows setting or deleting real files.
+- Only what Claude truly cannot do (a sign-in, a phone, a payment) goes to the creator, as a step inside the recording that needs it.
+
 Later the same folder gets the recordings, the voiceover MP3, `edit\` and the final MP4.
 Check: list the folder and confirm all 6 files (and the logo) exist before saying pre-production is done.
 
