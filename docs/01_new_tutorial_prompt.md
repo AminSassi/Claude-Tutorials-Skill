@@ -21,6 +21,8 @@ new opener, new roadmap form, new signature shots/zooms - same clean style; show
 preview gate, one render, QA the encode, cut scenes into Rendered_Scenes/Part<N>, place gaplessly on Video 1
 from <T0>s to <T1>s in a "Part <N>" bin, export verification frames, save the project.
 
+Make visuals look better.
+
 Beat plan:
 1. Roadmap callback (this video's own roadmap form) - Step <0n> <name> ("<first words>")
 2. ...

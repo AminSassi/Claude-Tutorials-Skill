@@ -120,6 +120,7 @@ creator, check it against the Creative log, and append the video to the log when
 - Plus/paid-only features the creator's free account cannot show -> official UI stills or a motion graphic.
 
 ### 4. Write the creative brief, then the shot plan `shots.py`
+- Make visuals look better.
 - First write `CREATIVE_BRIEF.md` (big idea, cold open, roadmap form, signature shots, camera palette, chapter
   transition, avoid list) per `docs/07_creativity_rule.md`. Write the new kinds it needs.
 - Copy only the file *structure* (not the shot ideas) from `examples/proton/partN/shots.py`. Set `VOICE="voice.mp3"`, `END_AT=(F1-F0)/25`,
