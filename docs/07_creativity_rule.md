@@ -36,6 +36,7 @@ Write `videos/<slug>/CREATIVE_BRIEF.md` and show it to the creator in chat (shor
 - **Signature shots:** 3-5 new shots that exist only in this video.
 - **Camera palette:** the zoom/movement styles used and roughly where.
 - **Chapter transition:** how we move from one step to the next.
+- **Morph chain:** what the hero object becomes at every scene change (`docs/11_morph_transitions_rule.md`).
 - **Avoid list:** copy the previous videos' openers, roadmaps and signature shots from the log and confirm none repeat.
 
 ## Repetition checks (add to the preview gate)

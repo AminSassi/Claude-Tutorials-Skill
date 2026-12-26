@@ -8,6 +8,7 @@ Built and proven on a full 8:26 Proton tutorial (4 parts, 89 shots, 23 scene cli
 Second proof: a 7:03 Local AI tutorial (Ollama + Open WebUI + Whisper, 4 parts, 17 scene clips, 0 gaps, logo + 2 centred Subscribe cards).
 
 ## Start here
+0. **`docs/11_morph_transitions_rule.md` - CRITICAL: every scene morphs into the next, never cut or hide.**
 1. **`SKILL.md`** - the 10-step loop for building one part (the agent follows this).
 2. **`docs/10_value_over_features_rule.md` - CRITICAL: give viewers big practical profit (real workflows & tricks) — mention features fast, never boring feature tours.**
 3. **`docs/09_spontaneous_script_rule.md` - CRITICAL: write spontaneous, human-sounding scripts (never formal AI-speak).**

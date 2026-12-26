@@ -6,7 +6,7 @@ description: Build a SHORT (~2 min) or LONG (7-8 min) "Creamy Gold" motion-graph
 # Claude Tutorials Skill - motion-graphics tutorial pipeline
 
 Proven end-to-end on an 8:26 Proton tutorial (4 parts, 89 word-locked shots, 23 Video-1 clips, 0 gaps, 2 keyed overlays).
-Read this file, then **`docs/10_value_over_features_rule.md` (CRITICAL - big viewer profit over boring feature tours)**, **`docs/09_spontaneous_script_rule.md` (CRITICAL - spontaneous human scripts)**, **`docs/08_thumbnail_system.md` (CRITICAL - 3D Dark Glass & Creamy Gold thumbnail system + visual refs in `docs/thumbnails/`)**, **`docs/07_creativity_rule.md` (CRITICAL)**, `docs/06_formats_short_long.md`, `docs/02_design_system.md`, `docs/03_kinds_reference.md`, `docs/05_lessons_learned.md`.
+Read this file, then **`docs/11_morph_transitions_rule.md` (CRITICAL - every scene morphs into the next)**, **`docs/10_value_over_features_rule.md` (CRITICAL - big viewer profit over boring feature tours)**, **`docs/09_spontaneous_script_rule.md` (CRITICAL - spontaneous human scripts)**, **`docs/08_thumbnail_system.md` (CRITICAL - 3D Dark Glass & Creamy Gold thumbnail system + visual refs in `docs/thumbnails/`)**, **`docs/07_creativity_rule.md` (CRITICAL)**, `docs/06_formats_short_long.md`, `docs/02_design_system.md`, `docs/03_kinds_reference.md`, `docs/05_lessons_learned.md`.
 
 ## Step 0 - pick the format (SHORT or LONG)
 The client orders two lengths. Ask (or read from the brief) which one, then follow `docs/06_formats_short_long.md`:
@@ -68,6 +68,11 @@ Whenever writing or revising a voiceover script, follow **`docs/09_spontaneous_s
 Whenever generating thumbnails, follow **`docs/08_thumbnail_system.md`** and visually inspect **`docs/thumbnails/*.jpg`** first:
 - Always deliver **2 16:9 thumbnails (`1920x1080`, JPEG `< 2 MB`)**: our flagship **Dark 3D Frosted-Glass / Dark Neon Studio** style (Style 1A Emerald-to-Gold Glass Hub or Style 1B Dark Neon Impact Box + 3D Object Beam) plus a second variation (either the other Dark 3D variant or Creamy Gold Editorial).
 - **NEVER paste flat raw desktop screenshots** (tiny 12 px UI text is unreadable on mobile). Turn the UI into an oversized 3D frosted-glass sculpture with 3-4 giant mobile-readable rows/switches, the tool's real icon/mascot, and 3D glass medallions or a 3D physical metaphor object. Visually inspect every letter (including Arabic/non-Latin text) before saving.
+
+## CRITICAL - Every scene morphs into the next
+Follow **`docs/11_morph_transitions_rule.md`** in every new tutorial. Keep the clean Apple style, but never hide one scene and
+show another: one object lives for the whole video and changes shape (the recording window shrinks into a ball or an icon,
+the ball opens into the next window or card), and the other items come out of it. Plan the morph chain in the creative brief.
 
 ## CRITICAL - Be creative every video
 Keep the Creamy Gold editing STYLE (clean, word-locked, framed recordings, one gold focal point), but never repeat the
@@ -201,6 +206,8 @@ boundary and two frames inside every screen clip (recordings must be playing, no
 12. **Big viewer profit over boring feature tours**: follow `docs/10_value_over_features_rule.md` - mention features fast inside real, high-payoff workflows and stealable tricks; never pad a video with dry menu/feature lectures.
 13. **One Desktop folder per video, from the first file** (Step 0.2): `Desktop\<Tool> Tutorial\` holds everything, for
     SHORT and LONG. A script that exists only in the chat is not a delivery.
+14. **Scenes morph, they never cut**: one hero object connects the whole video, with no empty screen between scenes
+    (`docs/11_morph_transitions_rule.md`, code in `tools/morph/morph.js`).
 
 ## YouTube metadata (after placement)
 Write `YOUTUBE METADATA - [Title].txt` next to the README: title options, description with chapters, tags, pinned comment, settings.
